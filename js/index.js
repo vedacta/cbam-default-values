@@ -27,5 +27,6 @@ export function defaultValue(country, cn) {
 }
 
 
+// shortcut: SOURCE and NOTE parse the 2.3 MB JSON at import, as the Python package does; make them lazy if a benchmarks-only user asks
 export const SOURCE = load().source;
 export const NOTE = load().note;

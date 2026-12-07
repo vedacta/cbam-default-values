@@ -16,7 +16,6 @@ Unofficial compilation of the European Commission's published data; the Official
 
 Data and text are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution: CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union.
 
-Not affiliated with the EU.
 
 - DOI: https://doi.org/10.5281/zenodo.23778086
 - GitHub: https://github.com/vedacta/cbam-default-values
