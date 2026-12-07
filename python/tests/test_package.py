@@ -1,0 +1,48 @@
+import csv
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+try:  # the installed package when there is one, else the source tree
+    import cbam_default_values as cbam
+except ImportError:
+    sys.path.insert(0, str(ROOT / "python" / "src"))
+    import cbam_default_values as cbam
+
+
+class PackageTests(unittest.TestCase):
+    def test_data_copies_are_byte_identical(self):
+        packaged = ROOT / "python" / "src" / "cbam_default_values" / "data"
+        for name in ("default-values.json", "default-values.csv", "benchmarks.json"):
+            self.assertEqual((ROOT / name).read_bytes(), (packaged / name).read_bytes())
+
+    def test_exact_lookup(self):
+        row = cbam.default_value("Albania", "25232900")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["cn"], "25232900")
+        with (ROOT / "default-values.csv").open(encoding="utf-8", newline="") as f:
+            expected = next(r for r in csv.DictReader(f) if r["table"] == "Albania" and r["cn"] == "25232900")
+        self.assertEqual(row["description"], expected["description"])
+
+    def test_spaced_code(self):
+        self.assertEqual(cbam.default_value("Albania", "2523 29 00"), cbam.default_value("Albania", "25232900"))
+
+    def test_unknown_country(self):
+        self.assertIsNone(cbam.default_value("Atlantis", "25232900"))
+
+    def test_short_code(self):
+        self.assertIsNone(cbam.default_value("Albania", "2523"))
+
+    def test_invalid_code(self):
+        with self.assertRaises(ValueError):
+            cbam.default_value("Albania", "2523-29-00")
+
+    def test_country_count_matches_csv(self):
+        with (ROOT / "default-values.csv").open(encoding="utf-8", newline="") as f:
+            distinct = {row["table"] for row in csv.DictReader(f)}
+        self.assertEqual(len(cbam.countries()), len(distinct))
+
+
+if __name__ == "__main__":
+    unittest.main()

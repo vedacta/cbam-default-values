@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbam-default-values"
+version = "1.0.0"
+description = "Offline access to EU CBAM default values and benchmarks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE-CODE", "LICENSE-DATA"]
+authors = [{name = "Vedacta"}]
+keywords = ["CBAM", "carbon border adjustment mechanism", "default values", "embedded emissions", "benchmarks", "EU"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Database",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+]
+
+[project.urls]
+Homepage = "https://cbam.vedacta.com/cbam-data-feed"
+Source = "https://github.com/vedacta/cbam-default-values"
+DOI = "https://doi.org/10.5281/zenodo.23778086"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cbam_default_values = ["data/*.json", "data/*.csv"]

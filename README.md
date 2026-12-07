@@ -32,3 +32,7 @@ Unofficial compilation, not affiliated with or endorsed by the EU, provided as i
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), commercial use included. Credit "CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union". The EU data is reused under Commission Decision 2011/833/EU.
 
 Maintained by [Vedacta](https://vedacta.com/). Found an error? Open an issue.
+
+## Python package
+
+Install the offline data package with `pip install cbam-default-values`. The package version follows the data release.
