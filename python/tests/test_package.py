@@ -4,9 +4,11 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "python" / "src"))
-
-import cbam_default_values as cbam
+try:  # the installed package when there is one, else the source tree
+    import cbam_default_values as cbam
+except ImportError:
+    sys.path.insert(0, str(ROOT / "python" / "src"))
+    import cbam_default_values as cbam
 
 
 class PackageTests(unittest.TestCase):
