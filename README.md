@@ -36,3 +36,4 @@ Maintained by [Vedacta](https://vedacta.com/). Found an error? Open an issue.
 ## Python package
 
 Install the offline data package with `pip install cbam-default-values`. The package version follows the data release.
+Install the JavaScript package with `npm install cbam-default-values`. The package version follows the data release.

@@ -1,0 +1,20 @@
+{
+  "name": "cbam-default-values",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./data/*": "./data/*"
+  },
+  "files": ["index.js", "index.d.ts", "data/", "README.md", "LICENSE-CODE", "LICENSE-DATA"],
+  "license": "MIT AND CC-BY-4.0",
+  "author": "Vedacta",
+  "keywords": ["CBAM", "carbon border adjustment mechanism", "default values", "embedded emissions", "benchmarks", "EU"],
+  "homepage": "https://cbam.vedacta.com/cbam-data-feed",
+  "repository": {"type": "git", "url": "git+https://github.com/vedacta/cbam-default-values.git", "directory": "js"},
+  "engines": {"node": ">=18"},
+  "scripts": {"test": "node --test"}
+}
