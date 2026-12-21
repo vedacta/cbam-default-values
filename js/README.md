@@ -20,3 +20,14 @@ Data and text are licensed under [CC BY 4.0](https://creativecommons.org/license
 - DOI: https://doi.org/10.5281/zenodo.23778086
 - GitHub: https://github.com/vedacta/cbam-default-values
 - Data feed: https://cbam.vedacta.com/cbam-data-feed
+
+
+## UK CBAM defaults (draft)
+
+The two UK files, `uk-default-values.json` and `uk-default-values.csv`, cover 570 exact eight-digit CN codes with official descriptions and decimal values in tonnes of CO₂e per tonne of product. Source: HM Treasury, [The Carbon Border Adjustment Mechanism (Default Values) Force of Law Notice (Draft)](https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft--4), first published 16 October 2026; page updated 18 December 2026. The draft specifies 1 January 2027 through 31 December 2028. This is not final law.
+
+UK values already include a 10% mark-up except fertilisers, which have none. Never apply the EU mark-up to UK values. Unknown or ten-digit input returns no UK row; no prefix guessing or truncation. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). EU files and attribution are unchanged.
+
+`ukDefaultValue("76011010")` returns the draft row with the exact decimal string `"2.058"`.
+
+- npm: [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=npm) · [UK default values](https://cbam.vedacta.com/uk-cbam-default-values?ref=npm)

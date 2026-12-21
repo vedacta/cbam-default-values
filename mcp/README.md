@@ -1,8 +1,8 @@
 # CBAM default values MCP server
 
-Read-only stdio server for local CBAM reference lookups. It reads the separately installed `cbam-default-values@1.1.0` data package; the server does not bundle a second copy. No runtime network requests or file writes, no keys, no telemetry and no collection. The MCP client receives results over stdio; your client controls its own data handling.
+Read-only stdio server for local CBAM reference lookups. It reads the separately installed `cbam-default-values@^1.1.0` data package; the server does not bundle a second copy. No runtime network requests or file writes, no keys, no telemetry and no collection. The MCP client receives results over stdio; your client controls its own data handling.
 
-**Draft:** The data package 1.1.0 in PR #3 and this server are not yet published. These install commands are for after both releases.
+**Draft:** The data package 1.1.0 is published; this server is not. The installation commands below are for after the MCP server is published.
 
 - Claude Desktop: add the following under `mcpServers` in its configuration, then restart:
   ```json
