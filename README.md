@@ -50,5 +50,3 @@ UK values already include a 10% mark-up except fertilisers, which have none. Nev
 - pypi: [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=pypi) · [UK default values](https://cbam.vedacta.com/uk-cbam-default-values?ref=pypi)
 
 - hf: [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=hf) · [UK default values](https://cbam.vedacta.com/uk-cbam-default-values?ref=hf)
-
-- kaggle: [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=kaggle) · [UK default values](https://cbam.vedacta.com/uk-cbam-default-values?ref=kaggle)
