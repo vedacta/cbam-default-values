@@ -37,3 +37,16 @@ Maintained by [Vedacta](https://vedacta.com/). Found an error? Open an issue.
 
 Install the offline data package with `pip install cbam-default-values`. The package version follows the data release.
 Install the JavaScript package with `npm install cbam-default-values`. The package version follows the data release.
+
+
+## UK CBAM defaults (draft)
+
+The two UK files, `uk-default-values.json` and `uk-default-values.csv`, cover 570 exact eight-digit CN codes with official descriptions and decimal values in tonnes of CO₂e per tonne of product. Source: HM Treasury, [The Carbon Border Adjustment Mechanism (Default Values) Force of Law Notice (Draft)](https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft--4), first published 16 October 2026; page updated 18 December 2026. The draft specifies 1 January 2027 through 31 December 2028. This is not final law.
+
+UK values already include a 10% mark-up except fertilisers, which have none. Never apply the EU mark-up to UK values. Unknown or ten-digit input returns no UK row; no prefix guessing or truncation. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). EU files and attribution are unchanged.
+
+- npm: [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=npm) · [UK default values](https://cbam.vedacta.com/uk-cbam-default-values?ref=npm)
+
+- pypi: [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=pypi) · [UK default values](https://cbam.vedacta.com/uk-cbam-default-values?ref=pypi)
+
+- hf: [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=hf) · [UK default values](https://cbam.vedacta.com/uk-cbam-default-values?ref=hf)
