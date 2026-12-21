@@ -33,3 +33,24 @@ def default_value(country: str, cn: str):
 def countries():
     """Return the sorted names of countries represented in the dataset."""
     return sorted(load()["tables"])
+
+
+@lru_cache(maxsize=1)
+def _uk_data():
+    return json.loads(files(__package__).joinpath("data/uk-default-values.json").read_text(encoding="utf-8"))
+
+
+def uk_default_value(cn: str):
+    """Return an exact eight-digit UK row with its draft status, or None. Value is a decimal string."""
+    if not isinstance(cn, str):
+        return None
+    code = cn.replace(" ", "")
+    if not re.fullmatch(r"[0-9]{8}", code):
+        return None
+    data = _uk_data()
+    row = data["values"].get(code)
+    if row is None:
+        return None
+    value, sector = row
+    return dict(cn=code, description=data["descriptions"][code], value=value, sector=sector,
+                **{k: data[k] for k in ("status", "source", "url", "published", "updated", "from", "to")})

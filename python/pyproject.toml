@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cbam-default-values"
-version = "1.0.0"
-description = "Offline access to EU CBAM default values and benchmarks"
+version = "1.1.0"
+description = "Offline EU CBAM defaults and benchmarks, plus draft UK defaults"
 readme = "README.md"
 requires-python = ">=3.9"
-license = "MIT AND CC-BY-4.0"
+license = "MIT AND CC-BY-4.0 AND OGL-UK-3.0"
 license-files = ["LICENSE-CODE", "LICENSE-DATA"]
 authors = [{name = "Vedacta"}]
 keywords = ["CBAM", "carbon border adjustment mechanism", "default values", "embedded emissions", "benchmarks", "EU"]
