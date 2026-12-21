@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -12,8 +13,14 @@ function result(tool, input) {
   for(const s of output.structuredContent.sources) {assert.ok(s.source);assert.match(s.date,/^\d{4}-\d\d-\d\d$/);}
   return output;
 }
+test("MCP uses the pinned data package version",()=>{
+  const manifest=JSON.parse(readFileSync(new URL("../package.json",import.meta.url),"utf8"));
+  const installed=JSON.parse(readFileSync(new URL("./package.json",import.meta.resolve("cbam-default-values")),"utf8"));
+  assert.equal(manifest.dependencies["cbam-default-values"],"1.1.0");
+  assert.equal(installed.version,"1.1.0");
+});
 test("EU exact lookup has direct/total, year arithmetic and fertiliser exception",()=>{
- for(const [year,markup,value] of [[2026,.1,1.023],[2027,.2,1.116],[2028,.3,1.209],[2038,.3,1.209]]){
+ for(const [year,markup,value] of [[2026,.1,1.023],[2027,.2,1.116],[2028,.3,1.209],[2034,.3,1.209]]){
  const r=result("eu_default_value",{cn:"25232900",country:"AL",year}).structuredContent;
  assert.equal(r.direct,.9);assert.equal(r.total,.93);assert.equal(r.route,null);assert.equal(r.markup,markup);assert.equal(r.valueWithMarkup,value);
  }
@@ -21,11 +28,40 @@ test("EU exact lookup has direct/total, year arithmetic and fertiliser exception
  assert.equal(f.markup,.01);
  assert.equal(result("eu_default_value",{cn:"25232900",country:"AL"}).structuredContent.year,2026);
 });
+test("EU year must be an integer from 2026 through 2034",()=>{
+  for (const year of [2025,2035,1000000000000000,2026.5,"2026",null]) {
+    const output=result("eu_default_value",{cn:"25232900",country:"AL",year});
+    assert.equal(output.isError,true);
+    assert.match(output.structuredContent.message,/2026.*2034/);
+  }
+});
 test("no country or code guesses; strict inputs",()=>{
  for(const x of [{cn:"2523 2900",country:"AL"},{cn:"252",country:"AL"},{cn:"25232900000",country:"AL"},{cn:"25232900",country:"ZZ"},{cn:"25232900",country:"XK"},{cn:"25232900",country:"al"},{cn:"25232900",country:"AL",year:2025},{cn:"25232900",country:"AL",year:null}]){
    assert.equal(result("eu_default_value",x).isError,true);
  }
  for(const x of [{cn:"00000000",country:"AL"},{cn:"2523290000",country:"AL"},{cn:"25232900",country:"AQ"}])assert.equal(result("eu_default_value",x).structuredContent.status,"not listed");
+});
+test("EU missing rows explain the Other countries and territories rule and require an explicit lookup",()=>{
+  const other="Other countries and territories";
+  const rule="A country not listed, or a good with no value for it, uses 'Other countries and territories'.";
+  for (const [cn,country] of [["25232900","AQ"],["7201","AL"]]) {
+    const missing=result("eu_default_value",{cn,country}).structuredContent;
+    assert.equal(missing.status,"not listed");
+    assert.ok(missing.message.includes(cn));
+    assert.ok(missing.message.includes(rule));
+    assert.equal(Object.hasOwn(missing,"valueWithMarkup"),false);
+  }
+  const listed=result("eu_default_value",{cn:"25232900",country:other}).structuredContent;
+  assert.equal(listed.country,other);
+  assert.equal(listed.total,1.44);
+  assert.equal(listed.valueWithMarkup,1.584);
+  const missing=result("eu_default_value",{cn:"00000000",country:other}).structuredContent;
+  assert.equal(missing.status,"not listed");
+  assert.ok(missing.message.includes("00000000"));
+  assert.ok(missing.message.includes(other));
+  for (const country of [other.toLowerCase(),"Unknown origin (Annex IV, precursors only)"]) {
+    assert.equal(result("eu_default_value",{cn:"25232900",country}).isError,true);
+  }
 });
 test("UK exact draft, including source; no UK mark-up applied",()=>{
  const r=result("uk_default_value",{cn:"76011010"}).structuredContent;
@@ -55,6 +91,25 @@ test("official stdio client lists five tools and returns a read-only result",{ti
  const {tools}=await client.listTools();
  assert.deepEqual(tools.map(t=>t.name).sort(),["eu_benchmark","eu_default_value","list_countries","search_cn","uk_default_value"]);
  assert.ok(tools.every(t=>t.annotations?.readOnlyHint===true&&t.annotations.openWorldHint===false));
+ const euSchema=tools.find(t=>t.name==="eu_default_value").inputSchema;
+ assert.equal(euSchema.properties.cn.type,"string");
+ assert.equal(euSchema.properties.country.type,"string");
+ assert.equal(euSchema.properties.year.type,"integer");
+ assert.equal(euSchema.properties.year.minimum,2026);
+ assert.equal(euSchema.properties.year.maximum,2034);
+ assert.deepEqual(euSchema.required.sort(),["cn","country"]);
+ for (const name of ["uk_default_value","eu_benchmark","search_cn"]) {
+   const schema=tools.find(t=>t.name===name).inputSchema;
+   const field=name==="search_cn"?"text":"cn";
+   assert.equal(schema.properties[field].type,"string");
+   assert.deepEqual(schema.required,[field]);
+ }
+ for (const args of [{cn:25232900,country:"AL"},{cn:"25232900",country:8},{cn:"25232900",country:"AL",year:"2026"}]) {
+   const invalid=await client.callTool({name:"eu_default_value",arguments:args});
+   assert.equal(invalid.isError,true);
+ }
+ const other=await client.callTool({name:"eu_default_value",arguments:{cn:"25232900",country:"Other countries and territories"}});
+ assert.equal(other.structuredContent.valueWithMarkup,1.584);
  const r=await client.callTool({name:"uk_default_value",arguments:{cn:"76011010"}});
  assert.equal(r.structuredContent.status,"draft");
  } finally {await client.close();}

@@ -30,7 +30,8 @@ for (const code of codes) {
   if (name && Object.hasOwn(eu.tables, name)) tables.set(code, name);
 }
 // Do not silently lose a represented geography if the dataset or ICU changes.
-const special = new Set(["Other countries and territories","Unknown origin (Annex IV, precursors only)"]);
+const otherCountries = "Other countries and territories";
+const special = new Set([otherCountries,"Unknown origin (Annex IV, precursors only)"]);
 const mapped = new Set(tables.values());
 if (Object.keys(eu.tables).some(n => !special.has(n) && !mapped.has(n))) throw new Error("Unmapped EU dataset table");
 
@@ -69,14 +70,18 @@ export function runTool(tool: ToolName, input: Record<string,unknown>) {
     const rows=bm.rows.filter(r=>r.cn===cn);
     return out(rows.length?{rows,units:bm.units}:notListed);
   }
-  if(typeof input.country!=="string" || !/^[A-Z]{2}$/.test(input.country) || !codes.includes(input.country)) return bad("Use an uppercase assigned ISO 3166-1 alpha-2 code.");
+  const {country}=input;
+  if(typeof country!=="string" || (country!==otherCountries && (!/^[A-Z]{2}$/.test(country) || !codes.includes(country)))) return bad(`Use an uppercase assigned ISO 3166-1 alpha-2 code or "${otherCountries}".`);
   const year=input.year === undefined ? 2026 : input.year;
-  if(typeof year!=="number" || !Number.isSafeInteger(year) || year<2026) return bad("Year must be an integer of 2026 or later.");
-  const name=tables.get(input.country);
+  if(typeof year!=="number" || !Number.isSafeInteger(year) || year<2026 || year>2034) return bad("Year must be an integer from 2026 to 2034.");
+  const name=country===otherCountries?otherCountries:tables.get(country);
   const row=name?defaultValue(name,cn):null;
-  if(!row) return out(notListed);
+  if(!row) {
+    const message=`No value is listed for CN ${cn} in ${country}.`;
+    return out({...notListed,message:country===otherCountries?message:`${message} A country not listed, or a good with no value for it, uses 'Other countries and territories'.`});
+  }
   const markup=row.sector.toLowerCase()==="fertilisers"?eu.markups.fertilisers:eu.markups[year>=2028?"2028 onwards":String(year)];
   const base=row.total ?? row.direct;
   const valueWithMarkup = base===null?null:Number((base*(1+markup)).toFixed(9));
-  return out({...row,country:input.country,year,markup,base,baseKind:row.total!==null?"total":row.direct!==null?"direct":null,valueWithMarkup,units:eu.units});
+  return out({...row,country,year,markup,base,baseKind:row.total!==null?"total":row.direct!==null?"direct":null,valueWithMarkup,units:eu.units});
 }
