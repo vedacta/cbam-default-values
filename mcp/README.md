@@ -2,7 +2,15 @@
 
 Read-only stdio server for local CBAM reference lookups. It reads the separately installed `cbam-default-values@1.1.0` data package; the server does not bundle a second copy. No runtime network requests or file writes, no keys, no telemetry and no collection. The MCP client receives results over stdio; your client controls its own data handling.
 
-**Draft:** This MCP server has not been published yet.
+Needs Node 20 or later. Add it to your MCP client:
+
+```json
+{
+ "mcpServers": {
+  "cbam-default-values": { "command": "npx", "args": ["-y", "cbam-default-values-mcp@1.0.0"] }
+ }
+}
+```
 
 | Tool | Inputs and output |
 | --- | --- |
@@ -12,6 +20,6 @@ Read-only stdio server for local CBAM reference lookups. It reads the separately
 | `search_cn` | Description substring, maximum 20 distinct EU CN codes. |
 | `eu_benchmark` | Exact CN; all published Column A/B rows for that code, without picking a route. |
 
-Code inputs are 4–10 ASCII digits, no spaces or normalization. Unlisted countries/codes return “not listed”; no prefix, geographic, or rate guessing. For an unlisted EU country or a good with no value for it, query “Other countries and territories” explicitly. All tool responses include a source/date and [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=mcp). Default values only; not legal or customs advice.
+Code inputs are 4–10 ASCII digits, no spaces or normalization. Unlisted countries/codes return “not listed”; no prefix, geographic, or rate guessing. The tables mix 4-, 6-, 8- and 10-digit rows: a code without its own row returns the related rows, so 73181582 for India points to 731815. For an unlisted EU country or a good with no value for it, query “Other countries and territories” explicitly. All tool responses include a source/date and [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=mcp). Default values only; not legal or customs advice.
 
-SDK: [official TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/server). Draft metadata: [MCP Registry schema](https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json). Code MIT. Dataset credit: CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union (CC BY 4.0); UK data contains public sector information licensed under OGL v3.0.
+SDK: [official TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/server). Metadata: [MCP Registry schema](https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json). Code MIT. Dataset credit: CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union (CC BY 4.0); UK data contains public sector information licensed under OGL v3.0.

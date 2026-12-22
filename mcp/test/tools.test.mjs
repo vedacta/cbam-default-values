@@ -114,3 +114,15 @@ test("official stdio client lists five tools and returns a read-only result",{ti
  assert.equal(r.structuredContent.status,"draft");
  } finally {await client.close();}
 });
+test("a code without its own row is pointed to its related rows, not to the wrong table",()=>{
+  const bolt=result("eu_default_value",{cn:"73181582",country:"IN"}).structuredContent;
+  assert.equal(bolt.status,"not listed");
+  assert.deepEqual(bolt.relatedRows.map(r=>r.cn),["731815"]);
+  assert.doesNotMatch(bolt.message,/Other countries/);
+  assert.equal(bolt.total,undefined);
+  assert.equal(result("eu_default_value",{cn:"731815",country:"IN"}).structuredContent.total,5.72);
+  const heading=result("eu_default_value",{cn:"7318",country:"IN"}).structuredContent.relatedRows.map(r=>r.cn);
+  assert.ok(heading.includes("731815")&&heading.every(c=>c.startsWith("7318")));
+  assert.equal(result("eu_default_value",{cn:"00000000",country:"IN"}).structuredContent.relatedRows,undefined);
+  assert.deepEqual(result("uk_default_value",{cn:"7601101000"}).structuredContent.relatedRows.map(r=>r.cn),["76011010"]);
+});

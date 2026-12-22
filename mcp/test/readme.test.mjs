@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-test("README has no npx instructions before publication", () => {
-  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-  assert.doesNotMatch(readme, /\bnpx\b/i);
-  assert.match(readme, /server has not been published yet\./i);
+test("README install line names this package at this version", () => {
+  const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+  const { name, version } = JSON.parse(read("package.json"));
+  assert.ok(read("README.md").includes(`"args": ["-y", "${name}@${version}"]`));
 });

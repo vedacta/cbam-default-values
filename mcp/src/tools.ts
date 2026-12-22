@@ -6,7 +6,8 @@ const require = createRequire(import.meta.url);
 const eu = load();
 type BenchmarkRow = { cn: string; description: string; columnA: number | null; columnB: number | null; routeA: string | null; routeB: string | null };
 const bm = benchmarks() as { source: string; units: string; rows: BenchmarkRow[] };
-const uk = require("cbam-default-values/data/uk-default-values.json") as { source: string; url: string; updated: string; published: string; status: string };
+const uk = require("cbam-default-values/data/uk-default-values.json") as { source: string; url: string; updated: string; published: string; status: string; values: Record<string, unknown>; descriptions: Record<string, string> };
+const ukRows = Object.keys(uk.values).map(cn => ({ cn, description: uk.descriptions[cn] }));
 const links = {
   eu: "https://cbam.vedacta.com/cbam-cost-calculator?ref=mcp",
   uk: "https://cbam.vedacta.com/uk-cbam-default-values?ref=mcp",
@@ -42,6 +43,13 @@ function response(value: object, sources: Source[], ukLink = false, isError = fa
   return { content:[{type:"text" as const,text:JSON.stringify(data)}], structuredContent:data, ...(isError?{isError:true}:{}) };
 }
 const notListed = { status:"not listed" };
+// The tables mix 4-, 6-, 8- and 10-digit rows. A code that misses its row is pointed to the rows it belongs with, never given their value.
+function missing(cn: string, rows: Iterable<{cn: string; description?: string}>, none = "") {
+  const relatedRows = [...new Map([...rows].filter(r => cn.startsWith(r.cn) || r.cn.startsWith(cn)).map(r => [r.cn, {cn: r.cn, description: r.description ?? ""}])).values()].slice(0, 50);
+  return relatedRows.length
+    ? {...notListed, message: `The table has no row for exactly CN ${cn}, but it has the related rows below. A longer code belongs to the shorter row that starts it. Check the description, then ask again with that row's code.`, relatedRows}
+    : {...notListed, ...(none ? {message: none} : {})};
+}
 const exactCode = (v: unknown): v is string => typeof v === "string" && /^[0-9]{4,10}$/.test(v);
 const searchRows = new Map<string,string>();
 for (const rows of Object.values(eu.tables)) for (const {cn,description} of rows) {
@@ -64,11 +72,11 @@ export function runTool(tool: ToolName, input: Record<string,unknown>) {
   if(!exactCode(cn)) return bad("CN code must contain 4 to 10 ASCII digits only.");
   if(isUk) {
     const row=ukDefaultValue(cn);
-    return out(row?{...row,units:"t CO2e per tonne",markupAlreadyIncluded:row.sector!=="fertilisers"}:notListed);
+    return out(row?{...row,units:"t CO2e per tonne",markupAlreadyIncluded:row.sector!=="fertilisers"}:missing(cn,ukRows));
   }
   if(tool==="eu_benchmark"){
     const rows=bm.rows.filter(r=>r.cn===cn);
-    return out(rows.length?{rows,units:bm.units}:notListed);
+    return out(rows.length?{rows,units:bm.units}:missing(cn,bm.rows));
   }
   const {country}=input;
   if(typeof country!=="string" || (country!==otherCountries && (!/^[A-Z]{2}$/.test(country) || !codes.includes(country)))) return bad(`Use an uppercase assigned ISO 3166-1 alpha-2 code or "${otherCountries}".`);
@@ -77,8 +85,8 @@ export function runTool(tool: ToolName, input: Record<string,unknown>) {
   const name=country===otherCountries?otherCountries:tables.get(country);
   const row=name?defaultValue(name,cn):null;
   if(!row) {
-    const message=`No value is listed for CN ${cn} in ${country}.`;
-    return out({...notListed,message:country===otherCountries?message:`${message} A country not listed, or a good with no value for it, uses 'Other countries and territories'.`});
+    const none=`No value is listed for CN ${cn} in ${country}.`;
+    return out(missing(cn,name?eu.tables[name]:[],country===otherCountries?none:`${none} A country not listed, or a good with no value for it, uses 'Other countries and territories'.`));
   }
   const markup=row.sector.toLowerCase()==="fertilisers"?eu.markups.fertilisers:eu.markups[year>=2028?"2028 onwards":String(year)];
   const base=row.total ?? row.direct;
