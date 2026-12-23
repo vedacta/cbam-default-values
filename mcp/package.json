@@ -1,0 +1,35 @@
+{
+  "name": "cbam-default-values-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "mcpName": "io.github.vedacta/cbam-default-values",
+  "bin": {
+    "cbam-default-values-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist/server.js",
+    "dist/tools.js",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "cbam-default-values": "1.1.0",
+    "i18n-iso-countries": "7.14.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "typescript": "5.9.3"
+  }
+}
