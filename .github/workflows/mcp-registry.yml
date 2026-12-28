@@ -1,0 +1,29 @@
+# Lists mcp/server.json in the official MCP Registry. Runs only when the branch mcp-registry is pushed.
+# GitHub's own identity token names the owner of io.github.vedacta; no secret is stored.
+name: List in the MCP Registry
+on:
+  push:
+    branches: [mcp-registry]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: The npm package is the tested one
+        run: test "$(curl -fsS https://registry.npmjs.org/cbam-default-values-mcp/1.0.0 | jq -r '.dist.shasum + " " + .mcpName')" = "a62d1d52f282ac2619ed9610801a976641538e77 io.github.vedacta/cbam-default-values"
+      - name: Download the registry's publisher and compare its checksum
+        run: |
+          curl -fsSL -o p.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.46/mcp-publisher_linux_amd64.tar.gz
+          echo "545bee2f878d50c13eab426768d32d19c758e16be71a66a16ff26f5cc04c7508  p.tar.gz" | sha256sum -c -
+          tar xzf p.tar.gz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
