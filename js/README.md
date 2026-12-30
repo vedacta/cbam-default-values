@@ -12,6 +12,8 @@ console.log(countries());
 console.log(load().updated, benchmarks(), SOURCE, NOTE);
 ```
 
+Pass the import year explicitly (2026–2034). Two-argument lookups retain the 2026 baseline; they do not use today's year. For 2027 or later the complete replacement tables for Türkiye and Egypt are used. The 2027 CSV is `default-values-2027.csv`. The separate Annex II IEA country grid emission factors are not included.
+
 Unofficial compilation of the European Commission's published data; the Official Journal texts are binding. EU data reused under Commission Decision 2011/833/EU. Not affiliated with the EU.
 
 Data and text are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution: CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union.
@@ -26,7 +28,7 @@ Data and text are licensed under [CC BY 4.0](https://creativecommons.org/license
 
 The two UK files, `uk-default-values.json` and `uk-default-values.csv`, cover 570 exact eight-digit CN codes with official descriptions and decimal values in tonnes of CO₂e per tonne of product. Source: HM Treasury, [The Carbon Border Adjustment Mechanism (Default Values) Force of Law Notice (Draft)](https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft--4), first published 16 October 2026; page updated 18 December 2026. The draft specifies 1 January 2027 through 31 December 2028. This is not final law.
 
-UK values already include a 10% mark-up except fertilisers, which have none. Never apply the EU mark-up to UK values. Unknown or ten-digit input returns no UK row; no prefix guessing or truncation. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). EU files and attribution are unchanged.
+UK values already include a 10% mark-up except fertilisers, which have none. Never apply the EU mark-up to UK values. Unknown or ten-digit input returns no UK row; no prefix guessing or truncation. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). UK data and licensing are distinct from the EU data and attribution.
 
 `ukDefaultValue("76011010")` returns the draft row with the exact decimal string `"2.058"`.
 

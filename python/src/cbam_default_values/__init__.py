@@ -22,12 +22,18 @@ SOURCE = load()["source"]
 NOTE = load()["note"]
 
 
-def default_value(country: str, cn: str):
-    """Return an exact country and CN row, or None when no exact row exists."""
+def default_value(country: str, cn: str, year: int = 2026):
+    """Return an exact country/CN row for the import year, or None. Omitted year means 2026."""
+    if type(year) is not int or not 2026 <= year <= 2034:
+        raise ValueError("Import year must be an integer from 2026 to 2034")
     code = cn.replace(" ", "")
     if not re.fullmatch(r"[0-9]+", code):
         raise ValueError("CN code may contain digits and spaces only")
-    return next((row for row in load()["tables"].get(country, []) if row["cn"] == code), None)
+    data = load()
+    rows = data["tables"].get(country, [])
+    if year >= 2027:
+        rows = data["tablesFrom2027"].get(country, rows)
+    return next((row for row in rows if row["cn"] == code), None)
 
 
 def countries():

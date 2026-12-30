@@ -126,3 +126,13 @@ test("a code without its own row is pointed to its related rows, not to the wron
   assert.equal(result("eu_default_value",{cn:"00000000",country:"IN"}).structuredContent.relatedRows,undefined);
   assert.deepEqual(result("uk_default_value",{cn:"7601101000"}).structuredContent.relatedRows.map(r=>r.cn),["76011010"]);
 });
+
+test("a stale data package refuses amended countries for imports from 2027",()=>{
+ for (const [country,cn] of [["TR","25232900"],["EG","72061000"]]) {
+   const r=result("eu_default_value",{cn,country,year:2027});
+   assert.equal(r.isError,true);
+   assert.match(r.structuredContent.message,/installed data package lacks the 2027 amendment/);
+   assert.equal(r.structuredContent.valueWithMarkup,undefined);
+ }
+ assert.equal(result("eu_default_value",{cn:"731815",country:"IN",year:2027}).structuredContent.total,5.72);
+});

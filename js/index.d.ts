@@ -15,13 +15,17 @@ export interface DefaultValuesData {
   howToUse: string;
   markups: Record<string, number>;
   units: string;
+  /** 2026 imports only. */
   tables: Record<string, DefaultValueRow[]>;
+  /** Complete replacement country tables from import year 2027. */
+  tablesFrom2027: Record<string, DefaultValueRow[]>;
 }
 
 export function load(): DefaultValuesData;
 export function benchmarks(): unknown;
 export function countries(): string[];
-export function defaultValue(country: string, cn: string): DefaultValueRow | null;
+/** Import year 2026–2034; omitted year means 2026, not the current year. */
+export function defaultValue(country: string, cn: string, year?: number): DefaultValueRow | null;
 export const SOURCE: string;
 export const NOTE: string;
 

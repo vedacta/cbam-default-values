@@ -1,6 +1,6 @@
 {
   "title": "EU CBAM default values and benchmarks (JSON and CSV)",
-  "description": "The EU's official CBAM default values as machine-readable JSON and CSV: direct, indirect and total embedded emissions (t CO2e per tonne of good) for every CN code and every country in Annex I of Implementing Regulation (EU) 2025/2621 as corrected by (EU) 2026/1740, plus Annex IV, and the Column A and B benchmarks of Implementing Regulation (EU) 2025/2620 with the CBAM factor per year. 11,170 rows, 121 countries. Unofficial compilation based on European Commission data (c) European Union; the Official Journal texts are binding.",
+  "description": "Machine-readable Annex I and IV EU CBAM defaults under 2025/2621 as corrected by 2026/1740, with Annex I amended by 2026/2865 from imports in 2027, and Annex benchmarks under 2025/2620. 11,170 baseline rows; 11,369 rows from 2027. No Annex II IEA country-grid emission factors. Unofficial compilation; Official Journal texts are binding. Separate licence for the unchanged UK draft files: Open Government Licence v3.0. Package code MIT.",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "cc-by-4.0",
