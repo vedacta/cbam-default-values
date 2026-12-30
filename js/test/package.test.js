@@ -39,3 +39,13 @@ test("country count matches CSV", async () => {
   const countries = new Set(csv.split(/\r?\n/).slice(1).filter(Boolean).map((line) => line.split(",", 2)[0]));
   assert.equal(cbam.countries().length, countries.size);
 });
+
+test("2027 amended rows require the import year, not the declaration year", () => {
+  assert.equal(cbam.defaultValue("Türkiye", "25232900"), null);
+  assert.equal(cbam.defaultValue("Türkiye", "25232900", 2026), null);
+  assert.equal(cbam.defaultValue("Türkiye", "25232900", 2027).total, .885);
+  assert.equal(cbam.defaultValue("Egypt", "72061000", 2027).total, .102);
+  assert.equal(cbam.defaultValue("Egypt", "72061000", 2026), null);
+  assert.deepEqual(cbam.defaultValue("India", "731815", 2027), cbam.defaultValue("India", "731815", 2026));
+  for (const y of [2025, 2035, 2026.5, "2027", null]) assert.throws(() => cbam.defaultValue("Türkiye", "25232900", y), RangeError);
+});

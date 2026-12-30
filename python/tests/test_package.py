@@ -46,3 +46,15 @@ class PackageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ImportYearTests(unittest.TestCase):
+    def test_amended_rows_require_the_import_year(self):
+        self.assertIsNone(cbam.default_value("Türkiye", "25232900"))
+        self.assertIsNone(cbam.default_value("Türkiye", "25232900", 2026))
+        self.assertEqual(cbam.default_value("Türkiye", "25232900", 2027)["total"], .885)
+        self.assertEqual(cbam.default_value("Egypt", "72061000", 2027)["total"], .102)
+        self.assertIsNone(cbam.default_value("Egypt", "72061000", 2026))
+        self.assertEqual(cbam.default_value("India", "731815", 2027), cbam.default_value("India", "731815", 2026))
+        for year in (2025, 2035, 2026.5, "2027", None, True):
+            with self.assertRaises(ValueError):
+                cbam.default_value("Türkiye", "25232900", year)
