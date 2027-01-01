@@ -1,6 +1,6 @@
 {
   "name": "cbam-default-values-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "license": "MIT",
   "mcpName": "io.github.vedacta/cbam-default-values",
@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
-    "cbam-default-values": "1.1.0",
+    "cbam-default-values": "1.2.0",
     "i18n-iso-countries": "7.14.0",
     "zod": "4.6.7"
   },

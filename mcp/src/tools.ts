@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import iso from "i18n-iso-countries";
-import { benchmarks, load, ukDefaultValue } from "cbam-default-values";
+import { benchmarks, defaultValue, load, ukDefaultValue } from "cbam-default-values";
 
 const require = createRequire(import.meta.url);
 const eu = load();
@@ -59,7 +59,7 @@ for (const rows of [...Object.values(eu.tables), ...Object.values(revised ?? {})
 const searchIndex = [...searchRows].sort(([a],[b])=>a.localeCompare(b)).map(([cn,description])=>({cn,description}));
 export function runTool(tool: ToolName, input: Record<string,unknown>) {
   const amendedSource = {...euSource, officialUrl:"https://eur-lex.europa.eu/eli/reg_impl/2026/2865/oj/eng"};
-  const meta = tool==="uk_default_value"?[ukSource]:tool==="eu_benchmark"?[bmSource]:[euSource, ...(revised ? [amendedSource] : [])];
+  const meta = tool==="uk_default_value"?[ukSource]:tool==="eu_benchmark"?[bmSource]:[euSource, ...(revised && (tool!=="eu_default_value" || Number(input.year)>=2027) ? [amendedSource] : [])];
   const isUk = tool==="uk_default_value";
   const out = (value:object) => response(value,meta,isUk);
   const bad = (message:string) => response({status:"invalid input",message},meta,isUk,true);
@@ -88,7 +88,7 @@ export function runTool(tool: ToolName, input: Record<string,unknown>) {
   if (year >= 2027 && (name === "Türkiye" || name === "Egypt") && !revised?.[name])
     return bad("The installed data package lacks the 2027 amendment for this country; update the data package before using 2027 defaults.");
   const selected = name && year >= 2027 && revised?.[name] ? revised[name] : name ? eu.tables[name] : undefined;
-  const row=selected?.find(r=>r.cn===cn)??null;
+  const row=name ? defaultValue(name,cn,year) : null;
   if(!row) {
     const none=`No value is listed for CN ${cn} in ${country}.`;
     return out(missing(cn,selected??[],country===otherCountries?none:`${none} A country not listed, or a good with no value for it, uses 'Other countries and territories'.`));
