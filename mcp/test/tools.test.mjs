@@ -43,7 +43,7 @@ test("no country or code guesses; strict inputs",()=>{
 });
 test("EU missing rows explain the Other countries and territories rule and require an explicit lookup",()=>{
   const other="Other countries and territories";
-  const rule="A country not listed, or a good with no value for it, uses 'Other countries and territories'.";
+  const rule="Only for goods covered on the import date, after checking the code and origin, use 'Other countries and territories' if no country value applies.";
   for (const [cn,country] of [["25232900","AQ"],["7201","AL"]]) {
     const missing=result("eu_default_value",{cn,country}).structuredContent;
     assert.equal(missing.status,"not listed");

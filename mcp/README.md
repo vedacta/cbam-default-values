@@ -2,6 +2,8 @@
 
 Read-only stdio server for local CBAM reference lookups. It reads the separately installed `cbam-default-values@1.2.0` data package; the server does not bundle a second copy. No runtime network requests or file writes, no keys, no telemetry and no collection. The MCP client receives results over stdio; your client controls its own data handling.
 
+After publication, replace `cbam-default-values-mcp@1.0.0` in pinned configurations with `cbam-default-values-mcp@1.1.0` and restart the client.
+
 Needs Node 20 or later. Add it to your MCP client:
 
 ```json
@@ -20,7 +22,7 @@ Needs Node 20 or later. Add it to your MCP client:
 | `search_cn` | Description substring, maximum 20 distinct EU CN codes. |
 | `eu_benchmark` | Exact CN; all published Column A/B rows for that code, without picking a route. |
 
-Code inputs are 4–10 ASCII digits, no spaces or normalization. Unlisted countries/codes return “not listed”; no prefix, geographic, or rate guessing. The tables mix 4-, 6-, 8- and 10-digit rows: a code without its own row returns the related rows, so 73181582 for India points to 731815. For an unlisted EU country or a good with no value for it, query “Other countries and territories” explicitly. All tool responses include a source/date and [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=mcp). Default values only; not legal or customs advice.
+Code inputs are 4–10 ASCII digits, no spaces or normalization. Unlisted countries/codes return “not listed”; no prefix, geographic, or rate guessing. The tables mix 4-, 6-, 8- and 10-digit rows: a code without its own row returns the related rows, so 73181582 for India points to 731815. Only for goods covered on the import date, after checking the code and origin, use 'Other countries and territories' if no country value applies. Goods genuinely originating in Switzerland, Liechtenstein, Norway, Iceland or exempt territories are outside the charge. Transit does not establish origin. All tool responses include a source/date and [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=mcp). Default values only; not legal or customs advice.
 
 SDK: [official TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/server). Metadata: [MCP Registry schema](https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json). Code MIT. Dataset credit: CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union (CC BY 4.0); UK data contains public sector information licensed under OGL v3.0.
 
@@ -28,4 +30,4 @@ SDK: [official TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/server). M
 
 Pass the import year explicitly. Omitting it selects 2026 for compatibility. From 2027, Regulation (EU) 2026/2865 replaces the Türkiye and Egypt tables. For example, TR 25232900 has a base value of 0.885 and EG 7203 has 0.549 in 2027. Neither has an exact row in its 2026 country table.
 
-The UK Force of Law Notice updated on 18 December 2026 covers 1 January 2027 through 31 December 2028.
+The UK Force of Law Notice updated on 18 December 2026 covers 1 January 2027 through 31 December 2028. A row is not confirmation that its code is valid on the import date or that CBAM is due. Check the UK Trade Tariff for the tax-point date and HMRC’s CBAM scope rules.

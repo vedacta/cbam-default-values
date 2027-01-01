@@ -18,6 +18,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "check": "npm run build && node --test test/packed.test.mjs test/tools.test.mjs test/readme.test.mjs",
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test",
     "prepack": "npm run build"

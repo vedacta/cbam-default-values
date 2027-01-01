@@ -28,4 +28,15 @@ test("packed MCP selects the import-year table and never invents an exact row", 
   assert.equal(absent.status,"not listed");
   assert.ok(!("valueWithMarkup" in absent));
   assert.equal((await lookup("uk_default_value",{cn:"76011010"})).status,"official");
+  for (const country of ["CH","NO","IS","LI","LT"]) {
+    const missing = await find(country,"731815",2027);
+    assert.equal(missing.status,"not listed");
+    assert.doesNotMatch(missing.message,/Other countries/);
+    if (country !== "LT") assert.match(missing.message,/outside the CBAM charge/);
+  }
+  assert.doesNotMatch(absent.message,/Other countries/);
+  const clay = await find("TR","2507008080",2027);
+  assert.match(clay.message,/Other countries and territories/);
+  assert.equal((await find("Other countries and territories","2507008080",2027)).valueWithMarkup,0.336);
+  assert.match((await lookup("uk_default_value",{cn:"76011010"})).scope,/UK Trade Tariff/);
 });
