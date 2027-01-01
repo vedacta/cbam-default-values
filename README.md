@@ -48,6 +48,8 @@ The two UK files, `uk-default-values.json` and `uk-default-values.csv`, cover 57
 
 [`sources/uk-default-values.json`](sources/uk-default-values.json) is a byte-for-byte snapshot of the compact source JSON at that commit. The expanded dataset JSON preserves every compact field and adds official descriptions; the CSV contains the same 570 rows and status. There is no UK CSV or descriptions table in that compact source. The `/data/v1/` feed currently serves EU reference data, not these UK files; compare the UK data to the live UK's table after PR 999 goes live.
 
+These files reproduce the published UK CBAM default-value notice. A row is not confirmation that its code is valid on the import date or that CBAM is due. Check the [UK Trade Tariff](https://www.gov.uk/trade-tariff) for the tax-point date and [HMRC’s CBAM scope rules](https://www.gov.uk/government/publications/check-which-goods-are-in-scope-of-carbon-border-adjustment-mechanism-cbam).
+
 UK values already include a 10% mark-up except fertilisers, which have none. Never apply the EU mark-up to UK values. Unknown or ten-digit input returns no UK row; no prefix guessing or truncation. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). UK data and licensing are distinct from the EU data and attribution.
 
 - npm: [EU calculator](https://cbam.vedacta.com/cbam-cost-calculator?ref=npm) · [UK default values](https://cbam.vedacta.com/uk-cbam-default-values?ref=npm)

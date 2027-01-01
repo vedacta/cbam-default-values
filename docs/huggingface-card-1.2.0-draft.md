@@ -18,6 +18,8 @@ Machine-readable 2026 and 2027 EU default values, official benchmark columns and
 - benchmarks.json: 1,804 rows, Columns A/B, routes and annual CBAM factors.
 - uk-default-values.json and uk-default-values.csv: 570 official UK rows valid from 1 January 2027 through 31 December 2028; UK mark-up already included where applicable.
 
+These files reproduce the published UK CBAM default-value notice. A row is not confirmation that its code is valid on the import date or that CBAM is due. Check the [UK Trade Tariff](https://www.gov.uk/trade-tariff) for the tax-point date and [HMRC’s CBAM scope rules](https://www.gov.uk/government/publications/check-which-goods-are-in-scope-of-carbon-border-adjustment-mechanism-cbam).
+
 EU defaults in Annex I and IV under 2025/2621 as corrected by 2026/1740, amended by [2026/2865](https://eur-lex.europa.eu/eli/reg_impl/2026/2865/oj/eng) from imports on 1 January 2027. Benchmarks under 2025/2620. See exact SHA-256 in release-source.json at the release commit. No separate Annex II IEA country grid factors are included. Annex IV returns a single total; null means unavailable, not zero.
 
 EU-owned data and the Vedacta compilation CC BY 4.0, attribution CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union. UK data contains public sector information licensed under Open Government Licence v3.0. Code, if included, is MIT. See LICENSE. No affiliation with the EU.
