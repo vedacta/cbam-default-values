@@ -2,13 +2,13 @@
   "version": "1.2.0",
   "site": "https://cbam.vedacta.com/data/v1/",
   "updated": "2026-12-30",
-  "sourceCommit": "b1e67bef1bee32c543fb3f136212611bc3c34b48",
-  "sourceTree": "52e3fdf6792144208104dc7ace1f77670c4cdec8",
+  "sourceCommit": "64bf36ca1633de7092a89499b2815be84304b2d2",
+  "sourceTree": "6fe2acb305c428cbb320d05e5162663bd9334317",
   "sourceBlobs": {
     "cbam-default-values.json": "43127bc403047c5306394dae4c83cad285f1ac77",
     "cbam-default-values-2027.json": "be94ad8f62f4da9bc910b7580f97d1804ba09996",
     "cbam-benchmarks.json": "4f18c6f9a1a0038aeb79d144af0c2c58188a7e89",
-    "uk-default-values.json": "ba0f8f9f4de2096bf39fd5417139a1860dd90719"
+    "uk-default-values.json": "8fdd8e0f1900f0606cd8d489a4298b444a27c0a8"
   },
   "files": {
     "default-values.json": "e19a4c27094f27f0c5bddcfbd38081c8008160230656c99b7956a18bd4abd569",
@@ -16,8 +16,10 @@
     "default-values-2027.csv": "40d445c9ebc2a3c8f48225f364a9fec99fad8819986cf96ab242e8674532eeb8",
     "benchmarks.json": "757e5aeb92d269da4c54fcc43e7d3fd41f2cae3e8a33c982e08e0c9463c42746"
   },
-  "unchangedUK": {
-    "uk-default-values.csv": "945497eb04c0b31d708bd6af791bead0ff4e83fb329da18c85228ce55ca3324c",
-    "uk-default-values.json": "3e61d52042f1012de0c2c5ee4dbe0129d7d231fe3ad9bcf791545121d8c9d9d0"
+  "euFeedCapturedFromCommit": "b1e67bef1bee32c543fb3f136212611bc3c34b48",
+  "ukSourceSha256": "983ff915489cd35f16afb5c32a7ec63b48bb8ada55edaa6e9aca95f5e67308ad",
+  "ukFiles": {
+    "uk-default-values.csv": "9edbf60e318679e2b94e19ad9290acc19a746fab08e9ae3e6f883a45c22fcc89",
+    "uk-default-values.json": "d66e29dd4383175f2718f8fad2bed7fd5ef87b6d2a42703e64bce74d8740e7cd"
   }
 }

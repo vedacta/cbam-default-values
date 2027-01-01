@@ -35,7 +35,7 @@ export interface UkDefaultValueRow {
   /** Exact source decimal, in t CO2e per tonne, with UK mark-up already included where applicable. */
   value: string;
   sector: string;
-  status: "draft" | "final";
+  status: "official";
   source: string;
   url: string;
   published: string;

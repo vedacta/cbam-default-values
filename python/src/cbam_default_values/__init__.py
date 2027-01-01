@@ -47,7 +47,7 @@ def _uk_data():
 
 
 def uk_default_value(cn: str):
-    """Return an exact eight-digit UK row with its draft status, or None. Value is a decimal string."""
+    """Return an exact eight-digit UK row with its official notice status, or None. Value is a decimal string."""
     if not isinstance(cn, str):
         return None
     code = cn.replace(" ", "")

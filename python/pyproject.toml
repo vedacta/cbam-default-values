@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cbam-default-values"
 version = "1.2.0"
-description = "Offline EU CBAM defaults and benchmarks, plus draft UK defaults"
+description = "Offline EU CBAM defaults and benchmarks, plus official UK defaults (2027–2028)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT AND CC-BY-4.0 AND OGL-UK-3.0"

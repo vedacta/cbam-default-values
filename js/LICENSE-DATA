@@ -1,4 +1,4 @@
-Data and text in this repository are licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+EU-owned data and the Vedacta compilation (excluding UK public-sector data and program code) are licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
 Full text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 Attribution: CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union.
@@ -12,3 +12,5 @@ UK data only: Contains public sector information licensed under the Open Governm
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Source: HM Treasury, The Carbon Border Adjustment Mechanism (Default Values) Force of Law Notice (Draft), first published 16 October 2026, page updated 18 December 2026.
 https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft--4
+
+Program code is MIT licensed. See js/LICENSE-CODE, python/LICENSE-CODE and mcp/LICENSE in the repository (LICENSE-CODE alongside this file in the packages).

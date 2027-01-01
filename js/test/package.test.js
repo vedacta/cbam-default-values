@@ -14,7 +14,7 @@ try {
 const root = resolve(here, "../..");
 
 test("data copies are byte-identical", async () => {
-  for (const name of ["default-values.json", "default-values.csv", "default-values-2027.csv", "benchmarks.json"]) {
+  for (const name of ["default-values.json", "default-values.csv", "default-values-2027.csv", "benchmarks.json", "uk-default-values.json", "uk-default-values.csv"]) {
     assert.deepEqual(await readFile(resolve(root, name)), await readFile(resolve(here, "../data", name)));
   }
 });

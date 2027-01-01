@@ -14,7 +14,7 @@ except ImportError:
 class PackageTests(unittest.TestCase):
     def test_data_copies_are_byte_identical(self):
         packaged = ROOT / "python" / "src" / "cbam_default_values" / "data"
-        for name in ("default-values.json", "default-values.csv", "default-values-2027.csv", "benchmarks.json"):
+        for name in ("default-values.json", "default-values.csv", "default-values-2027.csv", "benchmarks.json", "uk-default-values.json", "uk-default-values.csv"):
             self.assertEqual((ROOT / name).read_bytes(), (packaged / name).read_bytes())
 
     def test_exact_lookup(self):
