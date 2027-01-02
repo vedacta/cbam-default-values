@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import iso from "i18n-iso-countries";
-import { benchmarks, load, ukDefaultValue } from "cbam-default-values";
+import { benchmarks, defaultValue, load, ukDefaultValue } from "cbam-default-values";
 
 const require = createRequire(import.meta.url);
 const eu = load();
@@ -13,6 +13,9 @@ const links = {
   uk: "https://cbam.vedacta.com/uk-cbam-default-values?ref=mcp",
 };
 const euSource = { source: eu.source, date: eu.updated, dateKind: "dataset checked", officialUrl: "https://eur-lex.europa.eu/eli/reg_impl/2026/1740/oj" };
+export const ukScope = "A row is not confirmation that its code is valid on the import date or that CBAM is due. Check the UK Trade Tariff for the tax-point date and HMRC’s CBAM scope rules.";
+const exemptOrigins = new Set(["CH","IS","LI","NO"]);
+const unionOrigins = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" "));
 const ukSource = { source: uk.source, date: uk.updated, firstPublished: uk.published, officialUrl: uk.url, status: uk.status };
 const bmSource = { source: bm.source, date: "2026-02-06", dateKind: "Commission workbook", officialUrl: "https://eur-lex.europa.eu/eli/reg_impl/2025/2620/oj" };
 const aliases: Readonly<Record<string,string>> = {
@@ -58,8 +61,8 @@ for (const rows of [...Object.values(eu.tables), ...Object.values(revised ?? {})
 }
 const searchIndex = [...searchRows].sort(([a],[b])=>a.localeCompare(b)).map(([cn,description])=>({cn,description}));
 export function runTool(tool: ToolName, input: Record<string,unknown>) {
-  const amendedSource = {...euSource, officialUrl:"https://eur-lex.europa.eu/eli/reg_impl/2026/2865/oj/eng"};
-  const meta = tool==="uk_default_value"?[ukSource]:tool==="eu_benchmark"?[bmSource]:[euSource, ...(revised ? [amendedSource] : [])];
+  const amendedSource = {...euSource, scope:"Türkiye and Egypt only, from import year 2027", officialUrl:"https://eur-lex.europa.eu/eli/reg_impl/2026/2865/oj/eng"};
+  const meta = tool==="uk_default_value"?[ukSource]:tool==="eu_benchmark"?[bmSource]:[euSource, ...(revised && (tool!=="eu_default_value" || Number(input.year)>=2027) ? [amendedSource] : [])];
   const isUk = tool==="uk_default_value";
   const out = (value:object) => response(value,meta,isUk);
   const bad = (message:string) => response({status:"invalid input",message},meta,isUk,true);
@@ -74,7 +77,7 @@ export function runTool(tool: ToolName, input: Record<string,unknown>) {
   if(!exactCode(cn)) return bad("CN code must contain 4 to 10 ASCII digits only.");
   if(isUk) {
     const row=ukDefaultValue(cn);
-    return out(row?{...row,units:"t CO2e per tonne",markupAlreadyIncluded:row.sector!=="fertilisers"}:missing(cn,ukRows));
+    return out({scope:ukScope,...(row?{...row,units:"t CO2e per tonne",markupAlreadyIncluded:row.sector!=="fertilisers"}:missing(cn,ukRows))});
   }
   if(tool==="eu_benchmark"){
     const rows=bm.rows.filter(r=>r.cn===cn);
@@ -84,14 +87,17 @@ export function runTool(tool: ToolName, input: Record<string,unknown>) {
   if(typeof country!=="string" || (country!==otherCountries && (!/^[A-Z]{2}$/.test(country) || !codes.includes(country)))) return bad(`Use an uppercase assigned ISO 3166-1 alpha-2 code or "${otherCountries}".`);
   const year=input.year === undefined ? 2026 : input.year;
   if(typeof year!=="number" || !Number.isSafeInteger(year) || year<2026 || year>2034) return bad("Year must be an integer from 2026 to 2034.");
+  if (exemptOrigins.has(country)) return out({...notListed,message:`Goods genuinely originating in ${country} are outside the CBAM charge. Transit does not establish origin. Check each precursor separately.`});
   const name=country===otherCountries?otherCountries:tables.get(country);
   if (year >= 2027 && (name === "Türkiye" || name === "Egypt") && !revised?.[name])
     return bad("The installed data package lacks the 2027 amendment for this country; update the data package before using 2027 defaults.");
   const selected = name && year >= 2027 && revised?.[name] ? revised[name] : name ? eu.tables[name] : undefined;
-  const row=selected?.find(r=>r.cn===cn)??null;
+  const row=name ? defaultValue(name,cn,year) : null;
   if(!row) {
     const none=`No value is listed for CN ${cn} in ${country}.`;
-    return out(missing(cn,selected??[],country===otherCountries?none:`${none} A country not listed, or a good with no value for it, uses 'Other countries and territories'.`));
+    const fallback = country !== otherCountries && country !== "GI" && !unionOrigins.has(country) &&
+      eu.tables[otherCountries]?.some(r => r.cn === cn && (r.total ?? r.direct) !== null);
+    return out(missing(cn,selected??[],fallback ? `${none} Only for goods covered on the import date, after checking the code and origin, use 'Other countries and territories' if no country value applies.` : none));
   }
   const markup=row.sector.toLowerCase()==="fertilisers"?eu.markups.fertilisers:eu.markups[year>=2028?"2028 onwards":String(year)];
   const base=row.total ?? row.direct;
