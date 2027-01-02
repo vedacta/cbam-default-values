@@ -18,12 +18,16 @@ export function countries() {
   return Object.keys(load().tables).sort();
 }
 
-export function defaultValue(country, cn) {
+// The optional year is the import year; two arguments retain the 2026 baseline.
+export function defaultValue(country, cn, year = 2026) {
+  if (!Number.isInteger(year) || year < 2026 || year > 2034) throw new RangeError("Import year must be an integer from 2026 to 2034");
   const code = cn.replaceAll(" ", "");
   if (!/^[0-9]+$/.test(code)) throw new TypeError("CN code may contain digits and spaces only");
   const tables = load().tables;
   if (!Object.hasOwn(tables, country)) return null; // own keys only: "constructor" or "__proto__" are not countries
-  return tables[country].find((row) => row.cn === code) ?? null;
+  const amended = load().tablesFrom2027;
+  const rows = year >= 2027 && Object.hasOwn(amended, country) ? amended[country] : tables[country];
+  return rows.find((row) => row.cn === code) ?? null;
 }
 
 

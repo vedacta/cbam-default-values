@@ -16,8 +16,8 @@ function result(tool, input) {
 test("MCP uses the pinned data package version",()=>{
   const manifest=JSON.parse(readFileSync(new URL("../package.json",import.meta.url),"utf8"));
   const installed=JSON.parse(readFileSync(new URL("./package.json",import.meta.resolve("cbam-default-values")),"utf8"));
-  assert.equal(manifest.dependencies["cbam-default-values"],"1.1.0");
-  assert.equal(installed.version,"1.1.0");
+  assert.equal(manifest.dependencies["cbam-default-values"],"1.2.0");
+  assert.equal(installed.version,"1.2.0");
 });
 test("EU exact lookup has direct/total, year arithmetic and fertiliser exception",()=>{
  for(const [year,markup,value] of [[2026,.1,1.023],[2027,.2,1.116],[2028,.3,1.209],[2034,.3,1.209]]){
@@ -43,7 +43,7 @@ test("no country or code guesses; strict inputs",()=>{
 });
 test("EU missing rows explain the Other countries and territories rule and require an explicit lookup",()=>{
   const other="Other countries and territories";
-  const rule="A country not listed, or a good with no value for it, uses 'Other countries and territories'.";
+  const rule="Only for goods covered on the import date, after checking the code and origin, use 'Other countries and territories' if no country value applies.";
   for (const [cn,country] of [["25232900","AQ"],["7201","AL"]]) {
     const missing=result("eu_default_value",{cn,country}).structuredContent;
     assert.equal(missing.status,"not listed");
@@ -63,9 +63,9 @@ test("EU missing rows explain the Other countries and territories rule and requi
     assert.equal(result("eu_default_value",{cn:"25232900",country}).isError,true);
   }
 });
-test("UK exact draft, including source; no UK mark-up applied",()=>{
+test("UK official value, including source; no UK mark-up applied",()=>{
  const r=result("uk_default_value",{cn:"76011010"}).structuredContent;
- assert.equal(r.status,"draft");assert.equal(r.value,"2.058");assert.equal(r.markupAlreadyIncluded,true);
+ assert.equal(r.status,"official");assert.equal(r.value,"2.058");assert.equal(r.markupAlreadyIncluded,true);
  assert.equal(result("uk_default_value",{cn:"28080000"}).structuredContent.markupAlreadyIncluded,false);
  assert.equal(result("uk_default_value",{cn:"7601101000"}).structuredContent.status,"not listed");
  assert.equal(result("uk_default_value",{cn:76011010}).isError,true);
@@ -111,7 +111,7 @@ test("official stdio client lists five tools and returns a read-only result",{ti
  const other=await client.callTool({name:"eu_default_value",arguments:{cn:"25232900",country:"Other countries and territories"}});
  assert.equal(other.structuredContent.valueWithMarkup,1.584);
  const r=await client.callTool({name:"uk_default_value",arguments:{cn:"76011010"}});
- assert.equal(r.structuredContent.status,"draft");
+ assert.equal(r.structuredContent.status,"official");
  } finally {await client.close();}
 });
 test("a code without its own row is pointed to its related rows, not to the wrong table",()=>{
@@ -125,4 +125,10 @@ test("a code without its own row is pointed to its related rows, not to the wron
   assert.ok(heading.includes("731815")&&heading.every(c=>c.startsWith("7318")));
   assert.equal(result("eu_default_value",{cn:"00000000",country:"IN"}).structuredContent.relatedRows,undefined);
   assert.deepEqual(result("uk_default_value",{cn:"7601101000"}).structuredContent.relatedRows.map(r=>r.cn),["76011010"]);
+});
+
+test("the amendment replaces country tables from the import year only",()=>{
+ assert.equal(result("eu_default_value",{cn:"25232900",country:"TR",year:2027}).structuredContent.total,0.885);
+ assert.equal(result("eu_default_value",{cn:"7203",country:"EG",year:2027}).structuredContent.total,0.549);
+ assert.equal(result("eu_default_value",{cn:"731815",country:"IN",year:2027}).structuredContent.total,5.72);
 });
