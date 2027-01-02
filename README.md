@@ -32,9 +32,9 @@ Unofficial compilation, not affiliated with or endorsed by the EU, provided as i
 
 ## How to cite
 
-Vedacta. *EU CBAM default values*, version 1.2.0, 1 January 2027. https://cbam.vedacta.com/cbam-default-values. DOI: [10.5281/zenodo.23778086](https://doi.org/10.5281/zenodo.23778086).
+Vedacta. *EU CBAM default values and benchmarks (JSON and CSV)*, version 1.2.0, 1 January 2027. https://cbam.vedacta.com/cbam-default-values. Version DOI: [10.5281/zenodo.25872254](https://doi.org/10.5281/zenodo.25872254).
 
-The DOI always leads to the newest version. GitHub's "Cite this repository" button gives the same entry as APA and BibTeX.
+For all versions, use the [concept DOI 10.5281/zenodo.23778086](https://doi.org/10.5281/zenodo.23778086), which links to the latest version. Cite the version DOI for the data you actually used. GitHub's "Cite this repository" button offers APA and BibTeX citations. Include the web page when citing the data.
 
 ## Licence
 
