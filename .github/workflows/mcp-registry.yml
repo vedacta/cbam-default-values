@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - name: The npm package is the tested one
-        run: test "$(curl -fsS https://registry.npmjs.org/cbam-default-values-mcp/1.0.0 | jq -r '.dist.shasum + " " + .mcpName')" = "a62d1d52f282ac2619ed9610801a976641538e77 io.github.vedacta/cbam-default-values"
+        run: test "$(curl -fsS https://registry.npmjs.org/cbam-default-values-mcp/1.1.0 | jq -r '.dist.shasum + " " + .mcpName')" = "5677b983166fe637b31ad53bf4e959ee1c0125ff io.github.vedacta/cbam-default-values"
       - name: Download the registry's publisher and compare its checksum
         run: |
           curl -fsSL -o p.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.46/mcp-publisher_linux_amd64.tar.gz
