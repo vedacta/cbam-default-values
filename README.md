@@ -30,6 +30,12 @@ Commission source: [CBAM legislation and guidance](https://taxation-customs.ec.e
 
 Unofficial compilation, not affiliated with or endorsed by the EU, provided as is. The Official Journal texts are binding: check values there before you rely on them.
 
+## How to cite
+
+Vedacta. *EU CBAM default values*, version 1.2.0, 1 January 2027. https://cbam.vedacta.com/cbam-default-values. DOI: [10.5281/zenodo.23778086](https://doi.org/10.5281/zenodo.23778086).
+
+The DOI always leads to the newest version. GitHub's "Cite this repository" button gives the same entry as APA and BibTeX.
+
 ## Licence
 
 EU-owned data and the Vedacta compilation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), commercial use included. UK public-sector data: [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Code: MIT, see [js/LICENSE-CODE](js/LICENSE-CODE), [python/LICENSE-CODE](python/LICENSE-CODE) and [mcp/LICENSE](mcp/LICENSE). Credit "CBAM Exporter Pack (cbam.vedacta.com), based on European Commission data © European Union". EU-owned content only: see [Commission Decision 2011/833/EU](https://eur-lex.europa.eu/eli/dec/2011/833/oj) and [Commission legal notice](https://commission.europa.eu/legal-notice_en). The separate Annex II country electricity grid emission factors in Regulation 2026/2865 are not included or licensed by this repository. They have an IEA non-commercial redistribution restriction. The Annex I goods' indirect embedded-emissions columns are not the separate Annex II country grid-factor table.
