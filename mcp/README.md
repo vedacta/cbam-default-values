@@ -31,3 +31,9 @@ SDK: [official TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/server). M
 Pass the import year explicitly. Omitting it selects 2026 for compatibility. From 2027, Regulation (EU) 2026/2865 replaces the Türkiye and Egypt tables. For example, TR 25232900 has a base value of 0.885 and EG 7203 has 0.549 in 2027. Neither has an exact row in its 2026 country table.
 
 The UK Force of Law Notice updated on 18 December 2026 covers 1 January 2027 through 31 December 2028. A row is not confirmation that its code is valid on the import date or that CBAM is due. Check the UK Trade Tariff for the tax-point date and HMRC’s CBAM scope rules.
+
+## How to cite
+
+Vedacta. *EU CBAM default values and benchmarks (JSON and CSV)*, version 1.2.0, 1 January 2027. https://cbam.vedacta.com/cbam-default-values. Version DOI: [10.5281/zenodo.25872254](https://doi.org/10.5281/zenodo.25872254).
+
+For all versions, use the [concept DOI 10.5281/zenodo.23778086](https://doi.org/10.5281/zenodo.23778086), which links to the latest version. Cite the version DOI for the data you actually used. GitHub's "Cite this repository" button offers APA and BibTeX citations. Include the web page when citing the data.

@@ -3,6 +3,12 @@
   "version": "1.1.0",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://cbam.vedacta.com/cbam-data-feed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vedacta/cbam-default-values.git",
+    "directory": "mcp"
+  },
   "mcpName": "io.github.vedacta/cbam-default-values",
   "bin": {
     "cbam-default-values-mcp": "dist/server.js"
