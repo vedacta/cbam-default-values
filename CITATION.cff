@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it with its web page and DOI."
+type: dataset
+title: "EU CBAM default values and benchmarks (JSON and CSV)"
+abstract: "Official EU CBAM default values and benchmarks, and UK CBAM default values, as machine-readable JSON and CSV. Unofficial compilation; the applicable legal texts are binding. EU data and the Vedacta compilation: CC BY 4.0; UK public-sector data: OGL v3.0; code: MIT."
+authors:
+  - name: "Vedacta"
+    website: "https://vedacta.com/"
+version: "v1.2.0"
+date-released: "2027-01-01"
+doi: "10.5281/zenodo.25872254"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23778086"
+    description: "All versions (resolves to the latest version)"
+url: "https://cbam.vedacta.com/cbam-default-values"
+repository-code: "https://github.com/vedacta/cbam-default-values"
+keywords:
+  - CBAM
+  - default values
+  - embedded emissions
+  - benchmarks
